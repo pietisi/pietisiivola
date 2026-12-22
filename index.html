@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pieti Siivola — Portfolio</title>
+  <meta name="description" content="Information Technology student at Aalto University. Software engineering, applied ML, mobile apps, and embedded hardware projects." />
+  <style>
+    :root {
+      --bg: #0a0d12;
+      --surface: #11161f;
+      --surface-hover: #161d29;
+      --border: #1e2633;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --radius: 12px;
+      --max-w: 980px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    /* Header / Hero */
+    header {
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: #334155;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #081018;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+      color: #081018;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #334155;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      white-space: nowrap;
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Optional Screenshot Grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.15rem;
+    }
+
+    .media-slot {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0d121a;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0.75rem;
+    }
+
+    .media-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-slot.portrait {
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Two-column layout for Experience & Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline-item {
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-role {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-box p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Technical Portfolio</div>
+      <h1>Pieti Siivola</h1>
+      <p class="tagline">
+        Information Technology student at Aalto University focused on software engineering,
+        applied machine learning, mobile products, and embedded hardware.
+      </p>
+      <div class="meta-row">
+        <span>Espoo, Finland</span>
+        <span><a href="mailto:pieti.siivola@gmail.com">pieti.siivola@gmail.com</a></span>
+        <span>+358 41 487 0895</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/pieti-siivola-09060022a/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Demola-Projects/team-2329" target="_blank" rel="noopener">Demola Team 2329 Repo</a>
+        <a class="btn" href="mailto:pieti.siivola@gmail.com">Email Me</a>
+      </div>
+    </header>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="projects-grid">
+
+        <!-- Acoustic Localization -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Acoustic Threat Detection &amp; Localization</div>
+              <div class="card-subtitle">Demola Team 2329 / Bittium Industry Project · Oct – Dec 2026</div>
+            </div>
+            <span class="badge">POC / Demo</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">AudioSet / BEATs</span>
+            <span class="tag">MFCC</span>
+            <span class="tag">TDoA / AoA</span>
+          </div>
+          <ul>
+            <li>Developed multilabel audio classification pipelines and gunshot recognition experiments using AudioSet/BEATs models and MFCC feature extraction.</li>
+            <li>Built and evaluated multi-microphone TDoA/AoA localization algorithms (<code>chirp_sim.py</code>) aimed at vehicle radio integration with Bittium.</li>
+            <li>Published team demo code and documentation on GitHub and co-produced the final presentation video.</li>
+          </ul>
+          <div class="media-grid">
+            <div class="media-slot">
+              <img src="images/tactical-radar.png" alt="Edge Audio Localization POC Tactical Radar" onerror="this.remove(); this.parentElement.textContent='Add images/tactical-radar.png';" />
+            </div>
+            <div class="media-slot">
+              <img src="images/vehicle-3d.png" alt="3D Vehicle Sensor Array Render" onerror="this.remove(); this.parentElement.textContent='Add images/vehicle-3d.png';" />
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Demola-Projects/team-2329" target="_blank" rel="noopener">View GitHub Repo →</a>
+            <a href="https://youtu.be/L-bSCZEEHG4" target="_blank" rel="noopener">Watch Demo Video →</a>
+          </div>
+        </article>
+
+        <!-- Riento -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Riento — Nightlife Discovery Mobile App</div>
+              <div class="card-subtitle">iOS Application · End-to-end Architecture &amp; Release</div>
+            </div>
+            <span class="badge badge-green">App Store Release</span>
+          </div>
+          <div class="tags">
+            <span class="tag">React Native</span>
+            <span class="tag">Expo</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">Map SDK</span>
+            <span class="tag">EAS</span>
+            <span class="tag">ACRCloud</span>
+          </div>
+          <ul>
+            <li>Developed and published an iOS mobile application for discovering nightlife venues and tracking live crowd signals across 65 Helsinki venues.</li>
+            <li>Built core mobile architecture, authentication, Supabase backend integration, and foreground GPS / map functionality.</li>
+            <li>Managed builds, testing, and App Store deployment via EAS; investigated ACRCloud audio recognition for live venue music discovery.</li>
+          </ul>
+          <div class="media-grid">
+            <div class="media-slot portrait">
+              <img src="images/riento-leaderboard.png" alt="Riento Live Leaderboard" onerror="this.remove(); this.parentElement.textContent='Add images/riento-leaderboard.png';" />
+            </div>
+            <div class="media-slot portrait">
+              <img src="images/riento-map.jpg" alt="Riento Helsinki Map" onerror="this.remove(); this.parentElement.textContent='Add images/riento-map.jpg';" />
+            </div>
+          </div>
+        </article>
+
+        <!-- FlashForge -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">FlashForge — AI-Powered Learning App</div>
+              <div class="card-subtitle">Mobile Application · Active Recall &amp; Study Workflows</div>
+            </div>
+            <span class="badge">Closed Testing</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Mobile Development</span>
+            <span class="tag">AI Integration</span>
+            <span class="tag">Google Play Console</span>
+          </div>
+          <ul>
+            <li>Developed a flashcard mobile application for creating, organizing, and studying learning sets with active recall workflows.</li>
+            <li>Prepared the application for Google Play closed testing and handled Play Console release requirements.</li>
+            <li>Explored AI-assisted flashcard-set generation as a planned product feature.</li>
+          </ul>
+          <div class="media-grid" style="max-width: 260px;">
+            <div class="media-slot portrait">
+              <img src="images/flashforge.png" alt="FlashForge Your Sets Screen" onerror="this.remove(); this.parentElement.textContent='Add images/flashforge.png';" />
+            </div>
+          </div>
+        </article>
+
+        <!-- AI Agent Infrastructure -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">AI Agent Infrastructure — Siivola Labs</div>
+              <div class="card-subtitle">Self-hosted Linux VPS &amp; Automation</div>
+            </div>
+            <span class="badge">Prototype</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Ubuntu VPS</span>
+            <span class="tag">Telegram Bot API</span>
+            <span class="tag">GitHub</span>
+          </div>
+          <ul>
+            <li>Provisioned and configured a self-hosted Ubuntu VPS environment for running autonomous AI agents and automated research workflows.</li>
+            <li>Integrated a Telegram bot interface and investigated task execution, reliability, and GitHub collaboration workflows.</li>
+          </ul>
+        </article>
+
+        <!-- Deskbox & Guitar Pedal -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Deskbox &amp; DIY Embedded Audio Hardware</div>
+              <div class="card-subtitle">Personal Hardware &amp; Systems Engineering</div>
+            </div>
+            <span class="badge">Personal Hardware</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Debian 13</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">RP2040</span>
+            <span class="tag">C++</span>
+            <span class="tag">Onshape</span>
+            <span class="tag">3D Printing</span>
+          </div>
+          <ul>
+            <li>Converted a repurposed Lenovo laptop into a headless Linux smart desk display inside a custom 3D-printed enclosure running FastAPI, SQLite, Spotify Connect (<code>go-librespot</code>), and a mobile-controlled habit tracker.</li>
+            <li>Prototyped a custom multi-effects guitar pedal using a Raspberry Pi Pico (RP2040), MCP3008 ADC, rotary encoder, and LCD screen.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="background">
+      <h2>Education &amp; Experience</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="timeline-item">
+            <div class="timeline-role">B.Sc. in Information Technology</div>
+            <div class="timeline-org">Aalto University — Espoo, Finland</div>
+            <div class="timeline-date">2026 – Present</div>
+            <p class="timeline-desc">
+              Relevant coursework: Programming 1 (Scala 3), Classical Physics, Differential Calculus and Series, Linear Algebra, Swedish.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="timeline-item">
+            <div class="timeline-role">Conscript</div>
+            <div class="timeline-org">Finnish Defence Forces (Puolustusvoimat) — Riihimäki</div>
+            <div class="timeline-date">Jul 2025 – Jun 2026</div>
+            <p class="timeline-desc">Full-time military service in a high-accountability environment.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-role">Restaurant Worker (Seasonal)</div>
+            <div class="timeline-org">Slaissi — Espoo</div>
+            <div class="timeline-date">Oct 2021 – Oct 2024</div>
+            <p class="timeline-desc">Core team operations, payment/audio/lighting troubleshooting, inventory ordering, and onboarding new hires.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-role">Grocery Clerk</div>
+            <div class="timeline-org">HOK-Elanto — Espoo</div>
+            <div class="timeline-date">Jun 2020 – Jul 2020</div>
+            <p class="timeline-desc">Customer service and shelf stocking (Espoo kesäseteli program).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Toolkit</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages &amp; Frameworks</h3>
+          <p>Python, React Native, Expo, Scala 3, C++ (Arduino), FastAPI, SQLite</p>
+        </div>
+        <div class="skill-box">
+          <h3>ML &amp; Audio</h3>
+          <p>PyTorch, TensorFlow, AudioSet, BEATs, MFCC, TDoA/AoA Signal Processing</p>
+        </div>
+        <div class="skill-box">
+          <h3>Cloud &amp; Infrastructure</h3>
+          <p>Linux (Ubuntu / Debian), Supabase, EAS, VPS Administration, Git / GitHub, Telegram Bot API</p>
+        </div>
+        <div class="skill-box">
+          <h3>Hardware &amp; CAD</h3>
+          <p>Raspberry Pi Pico (RP2040), MCP3008 ADC, Onshape, Autodesk Fusion, 3D Printing</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Pieti Siivola</span>
+      <span>
+        <a href="https://www.linkedin.com/in/pieti-siivola-09060022a/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="mailto:pieti.siivola@gmail.com">pieti.siivola@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
